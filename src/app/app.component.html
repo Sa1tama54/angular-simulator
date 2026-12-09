@@ -204,10 +204,95 @@
         <div class="programs__gallery">
           <div class="programs__gallery-grid">
             @for (image of galleryImages; track $index) {
-              <img [src]="'/images/programs/' + image.name + '.jpg'" [alt]="image.alt" class="programs__gallery-img" />
+              <img
+                [src]="'/images/programs/' + image.name + '.jpg'"
+                [alt]="image.alt"
+                class="programs__gallery-img"
+              />
             }
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="popular-destinations" aria-labelledby="destinations-title">
+      <div class="container">
+        <div class="popular-destinations__header">
+          <p class="popular-destinations__subtitle">по версии отдыхающих</p>
+          <h2 class="popular-destinations__title">Популярные направления</h2>
+        </div>
+        <div class="popular-destinations__grid">
+          @for (destination of popularDestinations; track destination.image) {
+            <article class="popular-destinations__card">
+              <img
+                [src]="'/images/destinations/' + destination.image + '.png'"
+                [alt]="destination.alt"
+                class="popular-destinations__card-img"
+                width="380"
+                height="500"
+              />
+              <div
+                class="popular-destinations__rating"
+                [attr.aria-label]="'Рейтинг ' + destination.rating + ' из 5'"
+              >
+                <img src="/icons/rating-star.svg" alt="" width="24" height="24" />
+                <span>{{ destination.rating }}</span>
+              </div>
+              <div class="popular-destinations__card-content">
+                <div>
+                  <h3 class="popular-destinations__card-title">{{ destination.title }}</h3>
+                  <p class="popular-destinations__card-description">
+                    {{ destination.description }}
+                  </p>
+                </div>
+                <span class="popular-destinations__card-price"
+                  >{{ destination.price }} {{ '\u0024' }}</span
+                >
+              </div>
+            </article>
+          }
+        </div>
+        <button
+          id="rating-directions-button"
+          class="btn popular-destinations__button"
+          type="button"
+        >
+          Рейтинг направлений
+        </button>
+      </div>
+    </section>
+    <section class="blog" aria-labelledby="blog-title">
+      <div class="container">
+        <div class="blog__header">
+          <p class="blog__subtitle">делимся впечатлениями</p>
+          <h2 class="blog__title">Блог о путешествиях</h2>
+        </div>
+        <div class="blog__grid">
+          @for (post of blogPosts; track post.image) {
+            <article [id]="'blog-post-' + post.image" class="blog__card" tabindex="0">
+              <img
+                [src]="'/images/blog/' + post.image + '.png'"
+                [alt]="post.alt"
+                class="blog__card-img"
+                width="230"
+                height="280"
+              />
+              <div class="blog__card-content">
+                <h3 class="blog__card-title">{{ post.title }}</h3>
+                <p class="blog__card-text">{{ post.description }}</p>
+                <div class="blog__card-footer">
+                  <time [attr.datetime]="post.date" class="blog__card-date">{{
+                    post.date | date: 'dd/MM/yyyy'
+                  }}</time>
+                  <span class="blog__card-read-more">читать статью</span>
+                </div>
+              </div>
+            </article>
+          }
+        </div>
+        <button id="other-materials-button" class="btn blog__button" type="button">
+          Другие материалы
+        </button>
       </div>
     </section>
   </main>
