@@ -9,6 +9,7 @@ import { IPopularDestination } from '../interfaces/IPopularDestination';
 import { IBlogPost } from '../interfaces/IBlogPost';
 import { StatusMessageService } from '../services/status-message.service';
 import { MessageType } from '../enums/MessageType';
+import { LocalStorageService } from '../services/local-storage.service';
 
 type HeaderMode = 'date' | 'clicker';
 
@@ -30,8 +31,10 @@ export class AppComponent {
   isLoading: boolean = true;
   private LAST_VISIT_KEY: string = 'lastVisitDate';
   private VISIT_COUNT_KEY: string = 'visitCount';
-  private lastVisitDate: string | null = localStorage.getItem(this.LAST_VISIT_KEY);
-  private visitCount: number = Number(localStorage.getItem(this.VISIT_COUNT_KEY)) + 1;
+  private readonly localStorageService: LocalStorageService = inject(LocalStorageService);
+  private lastVisitDate = this.localStorageService.getItem<string>(this.LAST_VISIT_KEY);
+  private previousVisits = this.localStorageService.getItem<number>(this.VISIT_COUNT_KEY) ?? 0;
+  private visitCount = this.previousVisits + 1;
   protected readonly statusMessageService: StatusMessageService = inject(StatusMessageService);
   protected readonly MessageType = MessageType;
 
@@ -178,10 +181,10 @@ export class AppComponent {
   }
 
   private saveLastVisitDate(): void {
-    localStorage.setItem(this.LAST_VISIT_KEY, this.getCurrentDate());
+    this.localStorageService.setItem(this.LAST_VISIT_KEY, this.getCurrentDate());
   }
 
   private saveVisitCount(): void {
-    localStorage.setItem(this.VISIT_COUNT_KEY, String(this.visitCount));
+    this.localStorageService.setItem(this.VISIT_COUNT_KEY, this.visitCount);
   }
 }
