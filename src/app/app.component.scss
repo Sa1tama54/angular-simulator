@@ -605,3 +605,45 @@
     color: var(--secondary-color);
   }
 }
+
+.toast-container {
+  position: fixed;
+  right: 24px;
+  top: 24px;
+  @include flex(flex-start, flex-start, column);
+  gap: 12px;
+}
+
+.toast {
+  position: relative;
+  @include flex(flex-start, center);
+  gap: 16px;
+  width: 350px;
+  min-height: 70px;
+  padding: 14px 16px;
+  border: 1px solid var(--white-color);
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.85);
+  color: #e8e9eb;
+
+  &__content {
+    @include flex(flex-start, flex-start, column);
+  }
+
+  &__title {
+    @include text(700, 16px, 20px);
+  }
+
+  &__message {
+    @include text(400, 14px, 20px);
+  }
+
+  &__close {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+}

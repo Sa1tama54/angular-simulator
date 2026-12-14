@@ -1,5 +1,5 @@
-import { Component } from '@angular/core';
-import { DatePipe } from '@angular/common';
+import { Component, inject } from '@angular/core';
+import { DatePipe, NgTemplateOutlet } from '@angular/common';
 import './training';
 import { Color } from '../enums/Color';
 import { IFeatureItem } from '../interfaces/IFeatureItem';
@@ -7,12 +7,14 @@ import { FormsModule } from '@angular/forms';
 import { ILocation } from '../interfaces/ILocation';
 import { IPopularDestination } from '../interfaces/IPopularDestination';
 import { IBlogPost } from '../interfaces/IBlogPost';
+import { StatusMessageService } from '../services/status-message.service';
+import { MessageType } from '../enums/MessageType';
 
 type HeaderMode = 'date' | 'clicker';
 
 @Component({
   selector: 'app-root',
-  imports: [FormsModule, DatePipe],
+  imports: [FormsModule, DatePipe, NgTemplateOutlet],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
 })
@@ -30,6 +32,8 @@ export class AppComponent {
   private VISIT_COUNT_KEY: string = 'visitCount';
   private lastVisitDate: string | null = localStorage.getItem(this.LAST_VISIT_KEY);
   private visitCount: number = Number(localStorage.getItem(this.VISIT_COUNT_KEY)) + 1;
+  protected readonly statusMessageService: StatusMessageService = inject(StatusMessageService);
+  protected readonly MessageType = MessageType;
 
   locations: ILocation[] = [
     {

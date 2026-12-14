@@ -173,7 +173,13 @@
           Вирджиния, взял одно из самых странных слов в Lorem Ipsum, "consectetur"и занялся его
           поисками в классической латинской литературе.
         </p>
-        <button id="tour-program-button" class="btn">Программа тура</button>
+        <button
+          id="tour-program-button"
+          class="btn"
+          (click)="statusMessageService.addMessage('Программа недоступна', MessageType.Warning)"
+        >
+          Программа тура
+        </button>
       </div>
     </section>
 
@@ -199,7 +205,15 @@
               </li>
             }
           </ul>
-          <button id="programs-price-button" class="btn">Стоимость программ</button>
+          <button
+            id="programs-price-button"
+            class="btn"
+            (click)="
+              statusMessageService.addMessage('Стоимость отправлена на почту', MessageType.Info)
+            "
+          >
+            Стоимость программ
+          </button>
         </div>
         <div class="programs__gallery">
           <div class="programs__gallery-grid">
@@ -256,6 +270,7 @@
           id="rating-directions-button"
           class="btn popular-destinations__button"
           type="button"
+          (click)="statusMessageService.addMessage('Направления получены', MessageType.Success)"
         >
           Рейтинг направлений
         </button>
@@ -290,10 +305,41 @@
             </article>
           }
         </div>
-        <button id="other-materials-button" class="btn blog__button" type="button">
+        <button
+          id="other-materials-button"
+          class="btn blog__button"
+          type="button"
+          (click)="statusMessageService.addMessage('Материалы недоступны', MessageType.Error)"
+        >
           Другие материалы
         </button>
       </div>
     </section>
+
+    <div class="toast-container">
+      @for (message of statusMessageService.messages; track message.id) {
+        <ng-container
+          *ngTemplateOutlet="messageTemplate; context: { $implicit: message }"
+        ></ng-container>
+      }
+    </div>
+
+    <ng-template #messageTemplate let-message>
+      <aside [id]="'toast-' + message.id" class="toast" role="status" aria-live="polite">
+        <img class="toast__icon" src="/icons/toast-message.png" alt="" width="40" height="40" />
+        <div class="toast__content">
+          <strong class="toast__title">{{ message.type }}</strong>
+          <span class="toast__message">{{ message.text }}</span>
+        </div>
+        <button
+          [id]="'toast-close-button-' + message.id"
+          class="toast__close"
+          type="button"
+          (click)="statusMessageService.closeMessage(message.id)"
+        >
+          <img src="/icons/toast-close.png" alt="" width="20" height="20" />
+        </button>
+      </aside>
+    </ng-template>
   </main>
 }
