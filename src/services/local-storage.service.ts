@@ -9,12 +9,12 @@ export class LocalStorageService {
   }
 
   getItem<T>(key: string): T | null {
-    const value = localStorage.getItem(key);
+    const value: string | null = localStorage.getItem(key);
 
     if (!value) {
       return null;
     }
-    return JSON.parse(value);
+    return JSON.parse(value) as T;
   }
 
   removeItem(key: string): void {

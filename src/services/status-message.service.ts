@@ -10,7 +10,7 @@ export class StatusMessageService {
   private nextId: number = 0;
 
   addMessage(text: string, type: MessageType): void {
-    const msg = {
+    const msg: IMessage = {
       id: this.nextId++,
       text,
       type,
@@ -20,6 +20,6 @@ export class StatusMessageService {
   }
 
   closeMessage(id: number): void {
-    this.messages = this.messages.filter((message) => message.id !== id);
+    this.messages = this.messages.filter((message: IMessage) => message.id !== id);
   }
 }

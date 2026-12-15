@@ -1,6 +1,6 @@
 @if (isLoading) {
   <div class="loader" role="status" aria-label="Загрузка">
-    <img class="loader__icon" src="/icons/loader-icon.png" alt="" />
+    <img class="loader__icon" src="/icons/loader-icon.svg" alt="" />
   </div>
 } @else {
   <header class="header">
@@ -176,7 +176,7 @@
         <button
           id="tour-program-button"
           class="btn"
-          (click)="statusMessageService.addMessage('Программа недоступна', MessageType.Warning)"
+          (click)="statusMessageService.addMessage('Программа недоступна', MessageType.WARNING)"
         >
           Программа тура
         </button>
@@ -209,7 +209,7 @@
             id="programs-price-button"
             class="btn"
             (click)="
-              statusMessageService.addMessage('Стоимость отправлена на почту', MessageType.Info)
+              statusMessageService.addMessage('Стоимость отправлена на почту', MessageType.INFO)
             "
           >
             Стоимость программ
@@ -249,7 +249,7 @@
                 class="popular-destinations__rating"
                 [attr.aria-label]="'Рейтинг ' + destination.rating + ' из 5'"
               >
-                <img src="/icons/rating-star.svg" alt="" width="24" height="24" />
+                <img src="/icons/rating-star-icon.svg" alt="" width="24" height="24" />
                 <span>{{ destination.rating }}</span>
               </div>
               <div class="popular-destinations__card-content">
@@ -270,7 +270,7 @@
           id="rating-directions-button"
           class="btn popular-destinations__button"
           type="button"
-          (click)="statusMessageService.addMessage('Направления получены', MessageType.Success)"
+          (click)="statusMessageService.addMessage('Направления получены', MessageType.SUCCESS)"
         >
           Рейтинг направлений
         </button>
@@ -309,7 +309,7 @@
           id="other-materials-button"
           class="btn blog__button"
           type="button"
-          (click)="statusMessageService.addMessage('Материалы недоступны', MessageType.Error)"
+          (click)="statusMessageService.addMessage('Материалы недоступны', MessageType.ERROR)"
         >
           Другие материалы
         </button>
@@ -326,7 +326,7 @@
 
     <ng-template #messageTemplate let-message>
       <aside [id]="'toast-' + message.id" class="toast" role="status" aria-live="polite">
-        <img class="toast__icon" src="/icons/toast-message.png" alt="" width="40" height="40" />
+        <img class="toast__icon" src="/icons/toast-message-icon.svg" alt="" width="40" height="40" />
         <div class="toast__content">
           <strong class="toast__title">{{ message.type }}</strong>
           <span class="toast__message">{{ message.text }}</span>
@@ -337,7 +337,7 @@
           type="button"
           (click)="statusMessageService.closeMessage(message.id)"
         >
-          <img src="/icons/toast-close.png" alt="" width="20" height="20" />
+          <img src="/icons/toast-close-icon.svg" alt="" width="20" height="20" />
         </button>
       </aside>
     </ng-template>

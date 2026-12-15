@@ -7,6 +7,7 @@ import { FormsModule } from '@angular/forms';
 import { ILocation } from '../interfaces/ILocation';
 import { IPopularDestination } from '../interfaces/IPopularDestination';
 import { IBlogPost } from '../interfaces/IBlogPost';
+import { IGalleryImage } from '../interfaces/IGalleryImage';
 import { StatusMessageService } from '../services/status-message.service';
 import { MessageType } from '../enums/MessageType';
 import { LocalStorageService } from '../services/local-storage.service';
@@ -32,11 +33,11 @@ export class AppComponent {
   private LAST_VISIT_KEY: string = 'lastVisitDate';
   private VISIT_COUNT_KEY: string = 'visitCount';
   private readonly localStorageService: LocalStorageService = inject(LocalStorageService);
-  private lastVisitDate = this.localStorageService.getItem<string>(this.LAST_VISIT_KEY);
-  private previousVisits = this.localStorageService.getItem<number>(this.VISIT_COUNT_KEY) ?? 0;
-  private visitCount = this.previousVisits + 1;
+  private lastVisitDate: string | null = this.localStorageService.getItem<string>(this.LAST_VISIT_KEY);
+  private previousVisits: number = this.localStorageService.getItem<number>(this.VISIT_COUNT_KEY) ?? 0;
+  private visitCount: number = this.previousVisits + 1;
   protected readonly statusMessageService: StatusMessageService = inject(StatusMessageService);
-  protected readonly MessageType = MessageType;
+  protected readonly MessageType: typeof MessageType = MessageType;
 
   locations: ILocation[] = [
     {
@@ -77,7 +78,7 @@ export class AppComponent {
     },
   ];
 
-  galleryImages: { name: string; alt: string }[] = [
+  galleryImages: IGalleryImage[] = [
     { name: 'turquoise-river-canyon', alt: 'Бирюзовая река в каньоне' },
     { name: 'traveler-on-cliff', alt: 'Путешественник на обрыве' },
     { name: 'snowmobile-in-mountains', alt: 'Снегоход в горах' },
