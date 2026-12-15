@@ -1,15 +1,22 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { DatePipe, NgTemplateOutlet } from '@angular/common';
 import './training';
 import { Color } from '../enums/Color';
 import { IFeatureItem } from '../interfaces/IFeatureItem';
 import { FormsModule } from '@angular/forms';
 import { ILocation } from '../interfaces/ILocation';
+import { IPopularDestination } from '../interfaces/IPopularDestination';
+import { IBlogPost } from '../interfaces/IBlogPost';
+import { IGalleryImage } from '../interfaces/IGalleryImage';
+import { StatusMessageService } from '../services/status-message.service';
+import { MessageType } from '../enums/MessageType';
+import { LocalStorageService } from '../services/local-storage.service';
 
 type HeaderMode = 'date' | 'clicker';
 
 @Component({
   selector: 'app-root',
-  imports: [FormsModule],
+  imports: [FormsModule, DatePipe, NgTemplateOutlet],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
 })
@@ -25,8 +32,12 @@ export class AppComponent {
   isLoading: boolean = true;
   private LAST_VISIT_KEY: string = 'lastVisitDate';
   private VISIT_COUNT_KEY: string = 'visitCount';
-  private lastVisitDate: string | null = localStorage.getItem(this.LAST_VISIT_KEY);
-  private visitCount: number = Number(localStorage.getItem(this.VISIT_COUNT_KEY)) + 1;
+  private readonly localStorageService: LocalStorageService = inject(LocalStorageService);
+  private lastVisitDate: string | null = this.localStorageService.getItem<string>(this.LAST_VISIT_KEY);
+  private previousVisits: number = this.localStorageService.getItem<number>(this.VISIT_COUNT_KEY) ?? 0;
+  private visitCount: number = this.previousVisits + 1;
+  protected readonly statusMessageService: StatusMessageService = inject(StatusMessageService);
+  protected readonly MessageType: typeof MessageType = MessageType;
 
   locations: ILocation[] = [
     {
@@ -67,11 +78,71 @@ export class AppComponent {
     },
   ];
 
-  galleryImages: { name: string; alt: string }[] = [
+  galleryImages: IGalleryImage[] = [
     { name: 'turquoise-river-canyon', alt: 'Бирюзовая река в каньоне' },
     { name: 'traveler-on-cliff', alt: 'Путешественник на обрыве' },
     { name: 'snowmobile-in-mountains', alt: 'Снегоход в горах' },
     { name: 'mineral-stream-mountains', alt: 'Минеральный ручей в горах' },
+  ];
+
+  popularDestinations: IPopularDestination[] = [
+    {
+      image: 'mountain-lake',
+      alt: 'Озеро возле гор',
+      title: 'Озеро возле гор',
+      description: 'романтическое приключение',
+      price: '480',
+      rating: '4.9',
+    },
+    {
+      image: 'starry-mountain-night',
+      alt: 'Ночь в горах',
+      title: 'Ночь в горах',
+      description: 'в компании друзей',
+      price: '500',
+      rating: '4.5',
+    },
+    {
+      image: 'mountain-rock-formation',
+      alt: 'Растяжка в горах',
+      title: 'Растяжка в горах',
+      description: 'для тех, кто заботится о себе',
+      price: '230',
+      rating: '5.0',
+    },
+  ];
+
+  blogPosts: IBlogPost[] = [
+    {
+      date: '2023-04-01',
+      image: 'italian-coastal-village',
+      alt: 'Побережье Италии',
+      title: 'Красивая Италия, какая она в реальности?',
+      description:
+        'Для современного мира базовый вектор развития предполагает независимые способы реализации соответствующих условий активизации.',
+    },
+    {
+      date: '2023-04-01',
+      image: 'airplane-wing-above-clouds',
+      alt: 'Крыло самолета над облаками',
+      title: 'Долой сомнения! Весь мир открыт для вас!',
+      description:
+        'Для современного мира базовый вектор развития предполагает независимые способы реализации соответствующих условий активизации ... независимые способы реализации соответствующих...',
+    },
+    {
+      date: '2023-04-01',
+      image: 'sunlit-italian-street',
+      alt: 'Улица итальянского города',
+      title: 'Как подготовиться к путешествию в одиночку?',
+      description: 'Для современного мира базовый вектор развития предполагает.',
+    },
+    {
+      date: '2023-04-01',
+      image: 'taj-mahal',
+      alt: 'Тадж-Махал',
+      title: 'Индия ... летим?',
+      description: 'Для современного мира базовый.',
+    },
   ];
 
   constructor() {
@@ -111,10 +182,10 @@ export class AppComponent {
   }
 
   private saveLastVisitDate(): void {
-    localStorage.setItem(this.LAST_VISIT_KEY, this.getCurrentDate());
+    this.localStorageService.setItem(this.LAST_VISIT_KEY, this.getCurrentDate());
   }
 
   private saveVisitCount(): void {
-    localStorage.setItem(this.VISIT_COUNT_KEY, String(this.visitCount));
+    this.localStorageService.setItem(this.VISIT_COUNT_KEY, this.visitCount);
   }
 }
